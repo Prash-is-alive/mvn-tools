@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0c0e13;
+  --surface: #14161d;
+  --surface2: #1c1f2b;
+  --border: #2a2d3a;
+  --text: #e2e4ed;
+  --text2: #8b8fa3;
+  --accent: #6c5ce7;
+  --accent2: #a29bfe;
+  --compile: #2ecc71;
+  --test: #e67e22;
+  --runtime: #3498db;
+  --provided: #9b59b6;
+  --system: #e74c3c;
+  --import: #1abc9c;
+}
+
+@theme inline {
+  --color-app-bg: var(--bg);
+  --color-app-surface: var(--surface);
+  --color-app-surface-2: var(--surface2);
+  --color-app-border: var(--border);
+  --color-app-text: var(--text);
+  --color-app-muted: var(--text2);
+  --color-app-accent: var(--accent);
+  --color-app-accent-light: var(--accent2);
+  --color-scope-compile: var(--compile);
+  --color-scope-test: var(--test);
+  --color-scope-runtime: var(--runtime);
+  --color-scope-provided: var(--provided);
+  --color-scope-system: var(--system);
+  --color-scope-import: var(--import);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Safe area for mobile notch / bottom bar */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Tree branch decorations */
+.tree-node {
+  padding-left: 24px;
+  position: relative;
+}
+
+.tree-node::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--border);
+}
+
+.tree-node:last-child::before {
+  height: 14px;
+}
+
+/* Reusable icon button */
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  border-color: var(--accent);
+  color: var(--accent2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text2);
+}
+
+/* Input panel: thinner scrollbar, same palette as global scrollbar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text2);
+}
+
+.font-sidebar-brand {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+/* Touch-friendly tree nodes on mobile */
+@media (max-width: 767px) {
+  .tree-node {
+    padding-left: 18px;
+  }
+}
+
+/* Visibility transition helper */
+.transition-visibility {
+  transition: visibility 0s linear 300ms;
+}
+
+.transition-visibility[aria-hidden="false"] {
+  transition-delay: 0s;
+}
