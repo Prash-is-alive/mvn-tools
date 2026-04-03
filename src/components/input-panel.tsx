@@ -140,7 +140,7 @@ export function InputPanel({
           <div className="flex items-center gap-2 min-w-0">
             <IconPaste className="text-app-muted shrink-0" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-app-muted">
-              Paste output of 'mvn dependency:tree'
+              Paste output of &apos;mvn dependency:tree&apos;
             </span>
           </div>
           <button
